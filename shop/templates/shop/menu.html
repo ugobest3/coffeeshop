@@ -1,0 +1,166 @@
+{% extends 'shop/base.html' %}
+
+{% comment %}
+  menu.html
+  Menu page: lists every product with its price, description,
+  quantity controls (minus and plus), a subtotal per item, and the cart total.
+  Customers never see this text, because Django removes comments
+  before sending the page to the browser.
+{% endcomment %}
+
+{% block title %}Menu | My Coffee Shop{% endblock %}
+
+{% block content %}
+{# Page styles. Kept here so this page stays self-contained. #}
+<style>
+  h1 {
+    color: #6f4e37;
+    text-align: center;
+    border-bottom: 2px solid #d4b996;
+    padding-bottom: 12px;
+  }
+  .cart-note {
+    text-align: center;
+    color: #6b6b6b;
+    margin-bottom: 20px;
+    font-size: 1.05em;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+ 
+  /* Name on the left, price on the right; wraps on small phones */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .name {
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+  .price {
+    color: #6f4e37;
+    font-weight: bold;
+  }
+  .desc {
+    color: #6b6b6b;
+    margin-top: 6px;
+    font-size: 0.95em;
+  }
+  /* Row holding the − count + controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .controls form {
+    margin: 0;
+  }
+  /* The − and + buttons. Bigger, bolder symbols so they are easy to see. */
+  .qty-btn {
+    background: #6f4e37;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5em;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .qty-btn:hover {
+    background: #5a3e2b;
+  }
+  /* Grey, unclickable minus button when the count is zero */
+  .qty-btn:disabled {
+    background: #bfae9c;
+    cursor: not-allowed;
+  }
+  .qty {
+    min-width: 28px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+  /* Subtotal for one item, shown only when the item is in the cart */
+  .line-total {
+    margin-top: 8px;
+    color: #3b2f2f;
+    font-weight: bold;
+  }
+  /* Grand total at the bottom of the menu */
+  .cart-total {
+    text-align: right;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #6f4e37;
+    border-top: 2px solid #d4b996;
+    padding-top: 12px;
+    margin-top: 10px;
+  }
+</style>
+
+{# Page heading. Change the text here if you prefer a different name. #}
+<h1>Our Menu</h1>
+
+{# Summary line: total number of items in the cart #}
+<p class="cart-note">Items in your cart: {{ cart_count }}</p>
+
+<ul class="product-grid">
+  {# Loop over every product sent by the menu view in views.py #}
+  {% for product in products %}
+    <li class="product-card product-{{ product.pk }}">
+      <div class="row">
+        <span class="name">{{ product.name }}</span>
+        <span class="price">${{ product.price }}</span>
+      </div>
+      <div class="desc">{{ product.description }}</div>
+
+      <div class="controls">
+        {# MINUS: sends a POST to /remove/<pk>/ to take one item out #}
+        <form method="post" action="{% url 'shop:remove_from_cart' product.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="qty-btn"
+                  {% if product.quantity_in_cart == 0 %}disabled{% endif %}>
+            &minus;
+          </button>
+        </form>
+
+        {# This product's own count in the cart #}
+        <span class="qty">{{ product.quantity_in_cart }}</span>
+
+        {# PLUS: sends a POST to /add/<pk>/ to add one item #}
+        <form method="post" action="{% url 'shop:add_to_cart' product.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="qty-btn">+</button>
+        </form>
+      </div>
+
+      {# Subtotal appears only when at least one of this item is in the cart #}
+      {% if product.quantity_in_cart > 0 %}
+        <div class="line-total">
+          Subtotal: ${{ product.line_total|floatformat:2 }}
+        </div>
+      {% endif %}
+    </li>
+  {% empty %}
+    {# Shown only when the database has no products #}
+    <li>No products available yet.</li>
+  {% endfor %}
+</ul>
+{# Cart summary: total number of items and the grand total #}
+{% if cart_count > 0 %}
+  <div class="cart-total">
+    Total items: {{ cart_count }}<br>
+    Cart total: ${{ cart_total|floatformat:2 }}
+  </div>
+{% else %}
+  <div class="cart-total">Your cart is empty.</div>
+{% endif %}
+{% endblock %}
