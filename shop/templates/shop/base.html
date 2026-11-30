@@ -5,7 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}My Coffee Shop{% endblock %}</title>
   <style>
-    /* ---- Product grid (Temu-style cards) ---- */
+    /* ---- Clean menu card styles: one design for every product ---- */
+.product-grid {
+  list-style: none;                       /* hide bullet points */
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* 2 columns on phones */
+  gap: 12px;                              /* space between cards */
+}
+
+@media (min-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on laptops */
+  }
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 12px;                          /* space inside the card */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;                               /* space between text rows */
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;         /* name left, price right */
+  align-items: baseline;
+}
+
+.name {
+  font-weight: bold;
+  font-size: 16px;
+  color: #3b2f2f;
+}
+
+.price {
+  color: #ee4d2d;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 13px;
+  color: #666666;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;                               /* space between - , number and + */
+  margin-top: 6px;
+}
+
+.controls form {
+  margin: 0;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: #6f4e37;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qty-btn:disabled {
+  background: #cccccc;                    /* greyed out when the count is 0 */
+  cursor: default;
+}
 
 /* The list of products becomes a grid of cards */
 .product-grid {
@@ -61,215 +135,8 @@
   font-size: 12px;
 }
 
-/* ---- Product 1: everything for this card ---- */
-.product-1 {
-  /* The card */
-  border: 2px solid #1b043f;  /* outline around the card */
-  width: 100%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 2 auto 6px;        /* space around the card */
-  font-family: Georgia, serif;
 
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 30px;
-    color: #6f4e37;
-  }
 
-  .desc {
-    font-size: 16px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 18px;
-    height: 40px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #00ff88;
-    margin: 0 5pt;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-  }
-}
-
-/* ---- Product 2: everything for this card ---- */
-.product-2 {
-  /* The card */
-  border: 4px solid #ff6a00;  /* outline around the card */
-  width: 80%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 0 auto 12px;        /* space around the card */
-  font-family: Georgia, serif;
-
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #6f4e37;
-  }
-
-  .desc {
-    font-size: 13px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 35px;
-    height: 30px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #ff6a00;
-    margin: 4 1px;
-    padding: 8;
-    border: none;
-    border-radius: 3px;
-  }
-
-  /* ---- Product 3: everything for this card ---- */
-.product-3 {
-  /* The card */
-  border: 4px solid #ff6a00;  /* outline around the card */
-  width: 80%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 0 auto 12px;        /* space around the card */
-  font-family: Georgia, serif;
-
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #6f4e37;
-  }
-
-  .desc {
-    font-size: 13px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #ff6a00;
-    margin: 0 6px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-  }
-}
-
-/* ---- Product 4: everything for this card ---- */
-.product-4 {
-  /* The card */
-  border: 4px solid #ff6a00;  /* outline around the card */
-  width: 80%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 0 auto 12px;        /* space around the card */
-  font-family: Georgia, serif;
-
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #6f4e37;
-  }
-
-  .desc {
-    font-size: 13px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #ff6a00;
-    margin: 0 6px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-  }
-}
-
-/* ---- Product 5: everything for this card ---- */
-.product-5 {
-  /* The card */
-  border: 4px solid #ff6a00;  /* outline around the card */
-  width: 80%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 0 auto 12px;        /* space around the card */
-  font-family: Georgia, serif;
-
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #6f4e37;
-  }
-
-  .desc {
-    font-size: 13px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #ff6a00;
-    margin: 0 6px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-  }
-}
-
-/* ---- Product 6: everything for this card ---- */
-.product-6 {
-  /* The card */
-  border: 4px solid #ff6a00;  /* outline around the card */
-  width: 80%;                 /* card width */
-  padding: 14px;              /* space inside the card */
-  margin: 0 auto 12px;        /* space around the card */
-  font-family: Georgia, serif;
-
-  /* Name, price and description text */
-  .name {
-    font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #6f4e37;
-  }
-
-  .desc {
-    font-size: 13px;
-    color: #555555;
-  }
-
-  /* The + and - buttons */
-  .qty-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-    color: #ffffff;
-    background: #ff6a00;
-    margin: 0 6px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-  }
-}
-}
 /* Orange "Add" button */
 .add-btn {
   background: #ff6a00;
