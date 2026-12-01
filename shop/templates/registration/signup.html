@@ -13,8 +13,22 @@
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
+
+    {# Tick this box to see both password boxes as text. Untick to hide them again. #}
+    <label style="display: block; margin: 8px 0;">
+      <input type="checkbox" id="show-pw"> Show password
+    </label>
+
     <button type="submit">Sign up</button>
   </form>
 
+  <script>
+    // Switch both password boxes between hidden dots and plain text.
+    document.getElementById("show-pw").addEventListener("change", function () {
+      var type = this.checked ? "text" : "password";
+      document.getElementById("id_password1").type = type;
+      document.getElementById("id_password2").type = type;
+    });
+  </script>
   <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
 {% endblock %}

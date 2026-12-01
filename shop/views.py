@@ -11,6 +11,7 @@ from django.views.decorators.http import require_POST
 
 from .models import Product
 
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login
 from .forms import SignUpForm
 
@@ -20,11 +21,11 @@ from .forms import SignUpForm
 CART_KEY = 'cart'
 
 
+@login_required
 def home(request):
-    """Homepage: shows every product."""
+    """Homepage for signed-in customers: the Best Coffee Shop product list."""
     products = Product.objects.all()
-    return render(request, 'shop/home.html', {'products': products})
-
+    return render(request, "shop/home.html", {"products": products})
 
 def menu(request):
     """

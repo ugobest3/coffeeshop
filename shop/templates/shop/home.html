@@ -1,62 +1,28 @@
-{% extends 'shop/base.html' %}
+{% extends "shop/base.html" %}
+
+{% block title %}Best Coffee Shop | My Coffee Shop{% endblock %}
 
 {% block content %}
-<style>
-  h1 {
-    color: #6f4e37;
-    text-align: center;
-    border-bottom: 2px solid #dbbd96;
-    padding-bottom: 12px;
-  }
-  ul {
-    list-style: none;
-    padding: 0;
-  }
-  li {
-    background: #91f0b1;
-    border-left: 4px solid #6f4e37;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .name {
-    font-weight: bold;
-    font-size: 1.1em;
-  }
-  .price {
-    color: #6f4e37;
-    font-weight: bold;
-  }
-  .desc {
-    color: #6b6b6b;
-    margin-top: 6px;
-    font-size: 0.95em;
-  }
-  .empty {
-    text-align: center;
-    color: #6b6b6b;
-  }
-</style>
+  <h1>Best Coffee Shop</h1>
 
-<h1>Best Coffee Shop</h1>
-<ul>
-  {% for product in products %}
-    <li>
-      <div class="row">
-        <span class="name">{{ product.name }}</span>
-        <span class="price">${{ product.price }}</span>
-      </div>
-      <div class="desc">{{ product.description }}</div>
-    </li>
-  {% empty %}
-    <li class="empty">No products yet.</li>
-  {% endfor %}
-</ul>
+  <ul class="product-grid">
+    {% for product in products %}
+      <li class="product-card product-{{ product.pk }}">
+        <div class="row">
+          <span class="name">{{ product.name }}</span>
+          <span class="price">${{ product.price }}</span>
+        </div>
+        <div class="desc">{{ product.description }}</div>
+      </li>
+    {% empty %}
+      <li class="product-card">No products yet.</li>
+    {% endfor %}
+  </ul>
+
+  <p style="text-align: center; margin-top: 24px;">
+    <a href="{% url 'shop:order' %}"
+       style="display: inline-block; background: #6f4e37; color: #ffffff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+      Go to order
+    </a>
+  </p>
 {% endblock %}

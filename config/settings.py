@@ -130,5 +130,5 @@ MAILERS = {
 }
 
 # Where to send people after they log in or log out.
-LOGIN_REDIRECT_URL = "/menu/"
-LOGOUT_REDIRECT_URL = "/menu/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
