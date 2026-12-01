@@ -128,3 +128,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Where to send people after they log in or log out.
+LOGIN_REDIRECT_URL = "/menu/"
+LOGOUT_REDIRECT_URL = "/menu/"

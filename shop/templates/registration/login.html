@@ -1,0 +1,32 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Log in | My Coffee Shop{% endblock %}
+
+{% block content %}
+  <h1>Log in</h1>
+
+  {% if form.errors %}
+    <p style="color: #b00020;">The username or password is not correct. Please try again.</p>
+  {% endif %}
+
+  {# The form. Django builds the username and password fields for us. #}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {# Tick this box to see the password as text. Untick to hide it again. #}
+    <label style="display: block; margin: 8px 0;">
+      <input type="checkbox" id="show-pw"> Show password
+    </label>
+
+    <button type="submit">Log in</button>
+  </form>
+
+  <script>
+    // When the box is ticked, switch the password field to plain text.
+    // When unticked, switch it back to hidden dots.
+    document.getElementById("show-pw").addEventListener("change", function () {
+      document.getElementById("id_password").type = this.checked ? "text" : "password";
+    });
+  </script>
+{% endblock %}

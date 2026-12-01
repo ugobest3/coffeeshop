@@ -5,6 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}My Coffee Shop{% endblock %}</title>
   <style>
+
+    /* ---------- Forms: login and sign-up ---------- */
+
+/* Space between each field */
+form p {
+  margin: 0 0 16px;
+}
+
+/* Field labels */
+form label {
+  display: block;
+  font-weight: bold;
+  color: #3b2f2f;
+  margin-bottom: 6px;
+}
+
+/* Text boxes for username, email and password */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 12px;
+  border: 1px solid #d6c7b8;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* Highlight the box you're typing in */
+form input:focus {
+  outline: none;
+  border-color: #6f4e37;
+  box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.2);
+}
+
+/* Main Log in / Sign up button */
+form button[type="submit"] {
+  background: #6f4e37;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+  background: #5a3e2b;
+}
+
+/* Grey help text under the password box */
+.helptext {
+  display: block;
+  font-size: 13px;
+  color: #7a6a5c;
+  margin-top: 4px;
+}
+
+/* Red error messages */
+.errorlist {
+  color: #b00020;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  font-size: 14px;
+}
     /* ---- Clean menu card styles: one design for every product ---- */
 .product-grid {
   list-style: none;                       /* hide bullet points */
@@ -203,6 +272,14 @@
   <header>
     <a class="brand" href="/">My Coffee Shop</a>
     <nav>
+      {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+      {% csrf_token %}
+      <button type="submit">Log out</button>
+    </form>
+  {% else %}
+    <a href="{% url 'login' %}">Log in</a>
+  {% endif %}
       <a href="/">Home</a>
       <a href="/menu/">Menu</a>
       <a href="/order/">Order</a>

@@ -11,6 +11,9 @@ from django.views.decorators.http import require_POST
 
 from .models import Product
 
+from django.contrib.auth import login
+from .forms import SignUpForm
+
 
 # Name of the cart stored in the customer's browser session.
 # The cart maps product IDs (as text) to quantities, e.g. {"1": 2, "3": 1}.
@@ -80,3 +83,20 @@ def remove_from_cart(request, pk):
 def order(request):
     """Order page: placeholder until checkout is built."""
     return render(request, 'shop/order.html')
+
+
+    # ---------- Sign-up ----------
+
+def signup(request):
+    # If the form was submitted, try to create the account.
+    if request.method == "POST":
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save()       # saves the new user to the database
+            login(request, user)     # logs them in straight away
+            return redirect("shop:menu")
+    else:
+        # First visit: show an empty form.
+        form = SignUpForm()
+
+    return render(request, "registration/signup.html", {"form": form})
