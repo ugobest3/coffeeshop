@@ -21,7 +21,7 @@ class Order(models.Model):
     class Meta:
         ordering = ["-created_at"]  # newest orders first
 
-    def _str_(self):
+    def __str__(self):
         return f"Order {self.pk} by {self.customer.username}"
 
 
@@ -32,5 +32,5 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=6, decimal_places=2)
 
-    def _str_(self):
+    def __str__(self):
         return f"{self.quantity} x {self.product.name}"
