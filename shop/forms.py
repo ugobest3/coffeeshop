@@ -13,3 +13,13 @@ class SignUpForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("username", "email", "password1", "password2")
+
+
+    def clean_email(self):
+        """Refuse an email that is already registered, and normalise its case."""
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                "An account with this email already exists. Try signing in, or reset your password."
+            )
+        return email
