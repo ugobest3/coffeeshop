@@ -5,289 +5,309 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}My Coffee Shop{% endblock %}</title>
   <style>
-
-    /* ---------- Forms: login and sign-up ---------- */
-
-/* Space between each field */
-form p {
-  margin: 0 0 16px;
-}
-
-/* Field labels */
-form label {
-  display: block;
-  font-weight: bold;
-  color: #3b2f2f;
-  margin-bottom: 6px;
-}
-
-/* Text boxes for username, email and password */
-form input[type="text"],
-form input[type="email"],
-form input[type="password"] {
-  width: 100%;
-  max-width: 360px;
-  padding: 10px 12px;
-  border: 1px solid #d6c7b8;
-  border-radius: 6px;
-  font-size: 16px;
-  box-sizing: border-box;
-  background: #ffffff;
-}
-
-/* Highlight the box you're typing in */
-form input:focus {
-  outline: none;
-  border-color: #6f4e37;
-  box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.2);
-}
-
-/* Main Log in / Sign up button */
-form button[type="submit"] {
-  background: #6f4e37;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-form button[type="submit"]:hover {
-  background: #5a3e2b;
-}
-
-/* Grey help text under the password box */
-.helptext {
-  display: block;
-  font-size: 13px;
-  color: #7a6a5c;
-  margin-top: 4px;
-}
-
-/* Red error messages */
-.errorlist {
-  color: #b00020;
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 0;
-  font-size: 14px;
-}
-    /* ---- Clean menu card styles: one design for every product ---- */
-.product-grid {
-  list-style: none;                       /* hide bullet points */
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);  /* 2 columns on phones */
-  gap: 12px;                              /* space between cards */
-}
-
-@media (min-width: 700px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr); /* 3 columns on laptops */
-  }
-}
-
-.product-card {
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  padding: 12px;                          /* space inside the card */
-  display: flex;
-  flex-direction: column;
-  gap: 6px;                               /* space between text rows */
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;         /* name left, price right */
-  align-items: baseline;
-}
-
-.name {
-  font-weight: bold;
-  font-size: 16px;
-  color: #3b2f2f;
-}
-
-.price {
-  color: #ee4d2d;
-  font-weight: bold;
-}
-
-.desc {
-  font-size: 13px;
-  color: #666666;
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;                               /* space between - , number and + */
-  margin-top: 6px;
-}
-
-.controls form {
-  margin: 0;
-}
-
-.qty-btn {
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: 6px;
-  background: #6f4e37;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.qty-btn:disabled {
-  background: #cccccc;                    /* greyed out when the count is 0 */
-  cursor: default;
-}
-
-/* The list of products becomes a grid of cards */
-.product-grid {
-  list-style: none;                      /* hide the bullet points */
-  padding: 0;
-  display: grid;                         /* arrange items in a grid */
-  grid-template-columns: repeat(2, 1fr); /* 2 columns on phones */
-  gap: 8px;                              /* space between cards */
-}
-
-/* On wider screens, show 4 columns */
-@media (min-width: 700px) {
-  .product-grid {
-    grid-template-columns: repeat(1, 1fr);
-  }
-}
-
-/* One product card */
-.product-card {
-  background: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;                      /* keeps the image inside the rounded corners */
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;                /* image on top, text below */
-}
-
-/* The product photo: square, filling the card width */
-.product-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;                     /* crops the photo neatly */
-}
-
-/* Text area under the photo */
-.product-info {
-  padding: 8px;
-}
-
-.product-name {
-  font-size: 14px;
-  margin: 0 0 4px;
-}
-
-.product-price {
-  color: #ee4d2d;                        /* Temu-style orange-red */
-  font-weight: bold;
-  font-size: 16px;
-}
-
-.sold {
-  color: #888888;
-  font-size: 12px;
-}
-
-
-
-/* Orange "Add" button */
-.add-btn {
-  background: #ff6a00;
-  color: #ffffff;
-  border: none;
-  border-radius: 20px;
-  padding: 6px 12px;
-  width: 100%;
-  cursor: pointer;
-}
+    /* ---------- Base page ---------- */
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Georgia, serif;
       background: #f7f3ee;
       color: #3b2f2f;
     }
+
+    h1 {
+      color: #6f4e37;
+      text-align: center;
+      border-bottom: 2px solid #dbbd96;
+      padding-bottom: 12px;
+    }
+
+    main { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+    footer { text-align: center; color: #6b6b6b; padding: 20px; font-size: 0.9em; }
+
+    /* ---------- Header and navigation ---------- */
     header {
       background: #6f4e37;
       color: #ffffff;
       padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
+      flex-wrap: wrap;
     }
+
     .brand {
+      color: #ffffff;
       font-size: 1.3em;
       font-weight: bold;
+      text-decoration: none;
+      margin-right: auto; /* pushes the links to the right */
+    }
+
+    header nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    header nav a {
       color: #ffffff;
       text-decoration: none;
+      padding: 8px 6px;
     }
-    nav a {
+
+    header nav a:hover { text-decoration: underline; }
+
+    /* ---------- Sidebar (signed-in customers) ---------- */
+    .nav-toggle-input { display: none; }
+
+    .nav-toggle-btn {
+      cursor: pointer;
       color: #ffffff;
+      font-size: 24px;
+      padding: 4px 10px;
+      user-select: none;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 240px;
+      padding: 24px 16px;
+      background: #2b211d;
+      color: #e8ddd3;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      z-index: 30;
+      overflow-y: auto;
+    }
+
+    /* Slide the panel in when the hidden checkbox is ticked */
+    .nav-toggle-input:checked ~ .sidebar { transform: translateX(0); }
+
+    .sidebar-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #dbbd96;
+      color: #2b211d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .sidebar-links a,
+    .sidebar-links button {
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      border-radius: 6px;
+      color: #e8ddd3;
       text-decoration: none;
-      margin-left: 18px;
-      padding: 8px 4px;
+      text-align: left;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
     }
-    nav a:hover { text-decoration: underline; }
-    main {
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 0 20px;
+
+    .sidebar-links form { margin: 0; }
+
+    .sidebar-links a:hover,
+    .sidebar-links button:hover,
+    .sidebar-links a.active { background: #6f4e37; color: #ffffff; }
+
+    /* ---------- Forms: login and sign-up ---------- */
+    form p { margin: 0 0 16px; }
+
+    form label {
+      display: block;
+      font-weight: bold;
+      color: #3b2f2f;
+      margin-bottom: 6px;
     }
-    footer {
-      text-align: center;
-      color: #6b6b6b;
-      padding: 20px;
-      font-size: 0.9em;
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+      width: 100%;
+      max-width: 360px;
+      padding: 10px 12px;
+      border: 1px solid #d6c7b8;
+      border-radius: 6px;
+      font-size: 16px;
+      background: #ffffff;
     }
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        text-align: center;
-      }
-      nav a {
-        margin: 0 10px;
-      }
+
+    form input:focus {
+      outline: none;
+      border-color: #6f4e37;
+      box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.2);
     }
+
+    form button[type="submit"] {
+      background: #6f4e37;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    form button[type="submit"]:hover { background: #5a3e2b; }
+
+    .helptext {
+      display: block;
+      font-size: 13px;
+      color: #7a6a5c;
+      margin-top: 4px;
+    }
+
+    .errorlist {
+      color: #b00020;
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      font-size: 14px;
+    }
+
+    /* ---------- Menu and order cards ---------- */
+    .product-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 columns on phones */
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); } /* 3 columns on laptops */
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .name { font-weight: bold; font-size: 16px; color: #3b2f2f; }
+
+    .price { color: #6f4e37; font-weight: bold; }
+
+    .desc { color: #6b6b6b; font-size: 14px; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .controls form { margin: 0; }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 6px;
+      background: #6f4e37;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-btn:disabled { background: #c9b8a8; cursor: not-allowed; }
+
+    .cart-note { color: #6b6b6b; }
+
+    .add-btn {
+      background: #ff6a00;
+      color: #ffffff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 12px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .sold { color: #888888; font-size: 12px; }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">My Coffee Shop</a>
-    <nav>
-      {% if user.is_authenticated %}
-    <form method="post" action="{% url 'logout' %}" style="display: inline;">
-      {% csrf_token %}
-      <button type="submit">Log out</button>
-    </form>
-  {% else %}
-    <a href="{% url 'login' %}">Log in</a>
+
+  {# Hidden checkbox: ticking it opens the sidebar. It must sit before the sidebar. #}
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+
+  {% if user.is_authenticated %}
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+        <div>
+          <strong>{{ user.username }}</strong><br>
+          <small>Customer</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-links">
+        <a href="{% url 'shop:home' %}" class="{% if request.path == '/' %}active{% endif %}">Best Coffee Shop</a>
+        <a href="{% url 'shop:menu' %}" class="{% if request.path == '/menu/' %}active{% endif %}">Menu</a>
+        <a href="{% url 'shop:order' %}" class="{% if request.path == '/order/' %}active{% endif %}">My orders</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </nav>
+    </aside>
   {% endif %}
-      <a href="/">Home</a>
-      <a href="/menu/">Menu</a>
-      <a href="/order/">Order</a>
+
+  <header>
+    {% if user.is_authenticated %}
+      <label for="nav-toggle" class="nav-toggle-btn" aria-label="Open menu">&#9776;</label>
+    {% endif %}
+
+    <a class="brand" href="/">My Coffee Shop</a>
+
+    <nav>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}">Log in</a>
+      {% endif %}
+      <a href="{% url 'shop:home' %}">Home</a>
+      <a href="{% url 'shop:menu' %}">Menu</a>
+      <a href="{% url 'shop:order' %}">Order</a>
     </nav>
   </header>
+
   <main>
     {% block content %}{% endblock %}
   </main>
+
   <footer>&copy; My Coffee Shop</footer>
-</body>
-</html>
+

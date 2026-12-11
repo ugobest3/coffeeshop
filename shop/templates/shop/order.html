@@ -1,10 +1,59 @@
-{% extends 'shop/base.html' %}
+{% extends "shop/base.html" %}
 
-{% block title %}Order | My Coffee Shop{% endblock %}
+{% block title %}Your order | My Coffee Shop{% endblock %}
 
 {% block content %}
-<h1>Your Order</h1>
-<p style="text-align: center; color: #6b6b6b;">
-  Ordering is coming soon. Please browse the <a href="/menu/">menu</a> for now.
-</p>
+  <h1>Your order</h1>
+
+  {# Messages from place_order, such as "Order #3 placed" or a stock warning. #}
+  {% for message in messages %}
+    <p style="font-weight: bold; color: {% if message.tags == 'error' %}#b00020{% else %}#2e7d32{% endif %};">
+      {{ message }}
+    </p>
+  {% endfor %}
+
+  <h2>Current cart</h2>
+  {% if cart_items %}
+    <ul class="product-grid">
+      {% for item in cart_items %}
+        <li class="product-card">
+          <div class="row">
+            <span class="name">{{ item.product.name }}</span>
+            <span class="price">${{ item.line_total }}</span>
+          </div>
+          <div class="desc">{{ item.quantity }} x ${{ item.product.price }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <p><strong>Total: ${{ cart_total }}</strong></p>
+
+    <form method="post" action="{% url 'shop:place_order' %}">
+      {% csrf_token %}
+      <button type="submit"
+              style="background: #6f4e37; color: #ffffff; border: none; border-radius: 6px; padding: 12px 24px; font-size: 16px; font-weight: bold; cursor: pointer;">
+        Place order
+      </button>
+    </form>
+  {% else %}
+    <p>Your cart is empty. <a href="{% url 'shop:menu' %}">Go to the menu</a></p>
+  {% endif %}
+
+  <h2>Order history</h2>
+  {% for order in past_orders %}
+    <div class="product-card">
+      <div class="row">
+        <span class="name">Order #{{ order.pk }}</span>
+        <span class="price">${{ order.total }}</span>
+      </div>
+      <div class="desc">{{ order.created_at|date:"d M Y, H:i" }}</div>
+      <ul>
+        {% for line in order.items.all %}
+          <li>{{ line.quantity }} x {{ line.product.name }} at ${{ line.price }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% empty %}
+    <p>You haven't placed any orders yet.</p>
+  {% endfor %}
 {% endblock %}

@@ -4,91 +4,103 @@ Views for the coffee shop.
 A view receives a web request, gathers the data the page needs,
 and returns a rendered template.
 """
+
 from decimal import Decimal
 
-from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
-from .models import Product, Order, OrderItem
-
-
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth import login
 from .forms import SignUpForm
-
-from django.contrib import messages
-from django.db import transaction
+from .models import Product, Order, OrderItem
 
 
 # Name of the cart stored in the customer's browser session.
 # The cart maps product IDs (as text) to quantities, e.g. {"1": 2, "3": 1}.
-CART_KEY = 'cart'
+CART_KEY = "cart"
+
+
+def _get_cart(request):
+    """Return the session cart as a dict, or an empty dict if there is none."""
+    return request.session.get(CART_KEY, {})
+
+
+def _save_cart(request, cart):
+    """Store the cart in the session and tell Django it has changed."""
+    request.session[CART_KEY] = cart
+    request.session.modified = True
 
 
 @login_required
 def home(request):
-    """Homepage for signed-in customers: the Best Coffee Shop product list."""
+    """Best Coffee Shop: the product list shown after sign-in."""
     products = Product.objects.all()
     return render(request, "shop/home.html", {"products": products})
 
-def menu(request):
-    """
-    Menu page: works out each item's subtotal, the total number of
-    items, and the cart total. Prices come from the database, never
-    from the browser, so customers cannot change them.
-    """
-    products = Product.objects.all()
-    cart = request.session.get(CART_KEY, {})
 
-    total_items = 0                # number of items in the whole cart
-    cart_total = Decimal('0.00')   # money owed for the whole cart
+@login_required
+def menu(request):
+    """Menu page: every product, with the customer's current quantities."""
+    cart = _get_cart(request)
+    products = list(Product.objects.all())
+    cart_total = Decimal("0.00")
+    cart_count = 0
 
     for product in products:
         quantity = cart.get(str(product.pk), 0)
-        product.quantity_in_cart = quantity
-        product.line_total = product.price * quantity   # price x quantity
-
-        total_items += quantity
+        product.quantity_in_cart = quantity          # used by menu.html
+        product.line_total = product.price * quantity
         cart_total += product.line_total
+        cart_count += quantity
 
-    return render(request, 'shop/menu.html', {
-        'products': products,
-        'cart_count': total_items,
-        'cart_total': cart_total,
+    return render(request, "shop/menu.html", {
+        "products": products,
+        "cart_count": cart_count,
+        "cart_total": cart_total,
     })
 
 
+@login_required
 @require_POST
 def add_to_cart(request, pk):
-    """Plus button: add one of the product with this ID."""
+    """Adds one of a product to the cart, if there is stock left."""
     product = get_object_or_404(Product, pk=pk)
-    cart = request.session.get(CART_KEY, {})
+    cart = _get_cart(request)
     key = str(product.pk)
-    cart[key] = cart.get(key, 0) + 1
-    request.session[CART_KEY] = cart
-    return redirect('shop:menu')
+    current = cart.get(key, 0)
+
+    if current + 1 > product.quantity:
+        messages.error(request, f"Sorry, only {product.quantity} {product.name} left.")
+    else:
+        cart[key] = current + 1
+        _save_cart(request, cart)
+
+    return redirect("shop:menu")
 
 
+@login_required
 @require_POST
 def remove_from_cart(request, pk):
-    """Minus button: take one of the product with this ID out."""
-    product = get_object_or_404(Product, pk=pk)
-    cart = request.session.get(CART_KEY, {})
-    key = str(product.pk)
+    """Removes one of a product from the cart, and removes the line at zero."""
+    cart = _get_cart(request)
+    key = str(pk)
 
     if key in cart:
         cart[key] -= 1
         if cart[key] <= 0:
-            del cart[key]          # remove the item when it reaches zero
-        request.session[CART_KEY] = cart
+            del cart[key]
+        _save_cart(request, cart)
 
-    return redirect('shop:menu')
+    return redirect("shop:menu")
 
 
 @login_required
 def order(request):
-    """Shows the current cart for review and the customer's past orders."""
-    cart = request.session.get(CART_KEY, {})  # e.g. {"1": 2, "3": 1}
+    """Shows the current cart for review, and the customer's past orders."""
+    cart = _get_cart(request)
     cart_items = []
     cart_total = Decimal("0.00")
 
@@ -121,7 +133,7 @@ def order(request):
 @require_POST
 def place_order(request):
     """Turns the session cart into a saved Order, then empties the cart."""
-    cart = request.session.get(CART_KEY, {})
+    cart = _get_cart(request)
     if not cart:
         messages.error(request, "Your cart is empty.")
         return redirect("shop:order")
@@ -160,10 +172,10 @@ def place_order(request):
         new_order.total = total
         new_order.save(update_fields=["total"])
 
-    request.session[CART_KEY] = {}  # empty the cart
-    request.session.modified = True  # tell Django the session changed
+    _save_cart(request, {})  # empty the cart
     messages.success(request, f"Order #{new_order.pk} placed. Thank you!")
     return redirect("shop:order")
+
 
 def signup(request):
     """Shows the sign-up form, and creates and logs in the new customer on submit."""
@@ -172,7 +184,7 @@ def signup(request):
         if form.is_valid():
             user = form.save()        # saves the new user to the database
             login(request, user)      # logs them in straight away
-            return redirect("shop:menu")
+            return redirect("shop:home")
     else:
         form = SignUpForm()           # first visit: an empty form
 
